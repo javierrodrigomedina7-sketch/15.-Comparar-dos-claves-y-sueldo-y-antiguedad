@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios JavaScript 9.1.5 y 9.1.7</title>
+</head>
+<body>
+    <h1>Comparador de claves, sueldo y antiguedad</h1>
+    <button onclick="compararClaves()">Comparar claves</button>
+    <button onclick="calcularSueldo()">Calcular sueldo</button>
+
+    <script>
+        // Ejercicio 9.1.5
+        function compararClaves(){
+        let clave1 = prompt("Ingrese la primera clave:");
+        let clave2 = prompt("Ingrese la segunda clave:");
+
+        if (clave1 == clave2) {
+            alert("Las claves son iguales");
+        } else {
+            alert("Las claves NO son iguales");
+        }
+        }
+
+        // Ejercicio 9.1.7
+        function calcularSueldo(){
+            let sueldo = prompt("Ingrese el sueldo del operario:");
+            let antiguedad = prompt("Ingrese los años de antigüedad del operario:");
+
+        if (sueldo < 500 && antiguedad >= 10) {
+            sueldo = sueldo * 1.2;  // Aumento del 20%
+            alert("Tiene un aumento del 20%. Su nuevo sueldo es: " + sueldo);
+        } else if (sueldo < 500 && antiguedad < 10) {
+            sueldo = sueldo * 1.05; // Aumento del 5%
+            alert("Tiene un aumento del 5%. Su nuevo sueldo es: " + sueldo);
+        } else {
+            alert("No hay cambios. Sueldo a pagar: " + sueldo);
+        }
+        }
+
+
+        
+    </script>
+</body>
+</html>
