@@ -7,42 +7,60 @@
 </head>
 <body>
     <h1>Comparador de claves, sueldo y antiguedad</h1>
+    <label for="clave1">Clave 1:</label>
+    <input type="text" id="clave1">
+    <label for="clave2">Clave 2:</label>
+    <input type="text" id="clave2">
+    <p></p>
+    <label for="sueldo">Sueldo:</label>
+    <input type="number" id="sueldo">
+    <label for="antiguedad">Antigüedad:</label>
+    <input type="number" id="antiguedad">
+    <p></p>
     <button onclick="compararClaves()">Comparar claves</button>
     <button onclick="calcularSueldo()">Calcular sueldo</button>
 
     <script>
+
+        function compararClavesGeneral(clave1, clave2){
+            if (clave1 == clave2) {
+                return "Las claves son iguales";
+            }
+            else {
+                return "Las claves NO son iguales";
+            }
+        }
+
+        function calculaSueldoGeneral(sueldo, antiguedad){
+            if (sueldo < 500 && antiguedad >= 10) {
+                return sueldo * 1.2;  
+            }
+            if (sueldo < 500 && antiguedad < 10) {
+                return sueldo * 1.05;
+            }
+            if (sueldo >= 500) {
+                return sueldo;
+            }
+        }
         // Ejercicio 9.1.5
         function compararClaves(){
-        let clave1 = prompt("Ingrese la primera clave:");
-        let clave2 = prompt("Ingrese la segunda clave:");
-
-        if (clave1 == clave2) {
-            alert("Las claves son iguales");
-        } else {
-            alert("Las claves NO son iguales");
-        }
-        }
+            
+            let clave1 = prompt("Ingrese la primera clave:");
+            let clave2 = prompt("Ingrese la segunda clave:");
+            let resultado = compararClavesGeneral(clave1, clave2);
+            alert(resultado);
+            }
 
         // Ejercicio 9.1.7
         function calcularSueldo(){
+
             let sueldo = prompt("Ingrese el sueldo del operario:");
             let antiguedad = prompt("Ingrese los años de antigüedad del operario:");
-
-            if (sueldo < 500 && antiguedad >= 10) {
-            nuevoSueldo = sueldo * 1.2;  // Aumento del 20%
-            alert("Tiene un aumento del 20%. Su nuevo sueldo es: " + nuevoSueldo);
-            } 
-            if (sueldo < 500 && antiguedad < 10) {
-            nuevoSueldo = sueldo * 1.05; // Aumento del 5%
-            alert("Tiene un aumento del 5%. Su nuevo sueldo es: " + nuevoSueldo);
-            } 
-            else {
-            alert("No hay cambios. Sueldo a pagar: " + sueldo);
-            }
+            let nuevoSueldo = calculaSueldoGeneral(sueldo, antiguedad);
+            alert("El nuevo sueldo es: " + nuevoSueldo);
             }
 
 
-        
-    </script>
-</body>
+        </script>
+    </body>
 </html>
