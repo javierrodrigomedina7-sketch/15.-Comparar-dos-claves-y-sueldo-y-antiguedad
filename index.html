@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ejercicios JavaScript 9.1.5 y 9.1.7</title>
+    <style>
+        #display {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid blue;
+            border-radius: 5px;
+            
+        }
+    </style>
 </head>
 <body>
     <h1>Comparador de claves, sueldo y antiguedad</h1>
@@ -17,10 +26,23 @@
     <label for="antiguedad">Antigüedad:</label>
     <input type="number" id="antiguedad">
     <p></p>
-    <button onclick="compararClaves()">Comparar claves</button>
-    <button onclick="calcularSueldo()">Calcular sueldo</button>
+    
+    <button onclick="compararClaves()">Comparar claves prompt</button>
+    <button onclick="compararClavesFormulario()">Comparar claves formulario</button>
+    <p></p>
+    <button onclick="calcularSueldo()">Calcular sueldo prompt</button>
+    <button onclick="calculaSueldoFormulario()"> Calcula Sueldo Formulario</button>  
+    <div id="display">
 
+    </div>
     <script>
+        function compararClavesFormulario(){
+            let clave1 = document.getElementById("clave1").value;
+            let clave2 = document.getElementById("clave2").value;
+            let resultado = compararClavesGeneral(clave1, clave2);
+            //alert(resultado);
+            document.getElementById("display").innerHTML = resultado
+        }
 
         function compararClavesGeneral(clave1, clave2){
             if (clave1 == clave2) {
@@ -29,6 +51,14 @@
             else {
                 return "Las claves NO son iguales";
             }
+        }
+
+        function calculaSueldoFormulario(){
+            let sueldo = document.getElementById("sueldo").value;
+            let antiguedad = document.getElementById("antiguedad").value;
+            let nuevoSueldo = calculaSueldoGeneral(sueldo, antiguedad);
+            //alert("El nuevo sueldo es: " + nuevoSueldo);
+            document.getElementById("display").innerHTML = "El nuevo sueldo es: " + nuevoSueldo;
         }
 
         function calculaSueldoGeneral(sueldo, antiguedad){
@@ -44,7 +74,7 @@
         }
         // Ejercicio 9.1.5
         function compararClaves(){
-            
+
             let clave1 = prompt("Ingrese la primera clave:");
             let clave2 = prompt("Ingrese la segunda clave:");
             let resultado = compararClavesGeneral(clave1, clave2);
@@ -59,7 +89,7 @@
             let nuevoSueldo = calculaSueldoGeneral(sueldo, antiguedad);
             alert("El nuevo sueldo es: " + nuevoSueldo);
             }
-
+        
 
         </script>
     </body>
