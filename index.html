@@ -29,12 +29,12 @@
             let antiguedad = prompt("Ingrese los años de antigüedad del operario:");
 
             if (sueldo < 500 && antiguedad >= 10) {
-            sueldo = sueldo * 1.2;  // Aumento del 20%
-            alert("Tiene un aumento del 20%. Su nuevo sueldo es: " + sueldo);
+            nuevoSueldo = sueldo * 1.2;  // Aumento del 20%
+            alert("Tiene un aumento del 20%. Su nuevo sueldo es: " + nuevoSueldo);
             } 
             if (sueldo < 500 && antiguedad < 10) {
-            sueldo = sueldo * 1.05; // Aumento del 5%
-            alert("Tiene un aumento del 5%. Su nuevo sueldo es: " + sueldo);
+            nuevoSueldo = sueldo * 1.05; // Aumento del 5%
+            alert("Tiene un aumento del 5%. Su nuevo sueldo es: " + nuevoSueldo);
             } 
             else {
             alert("No hay cambios. Sueldo a pagar: " + sueldo);
